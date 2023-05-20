@@ -6,11 +6,10 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawableHelper;
 import net.minecraft.client.gui.hud.InGameHud;
 import net.minecraft.client.util.math.MatrixStack;
-import net.minecraft.entity.JumpingMount;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.Arm;
-import net.minecraft.util.math.RotationAxis;
+import net.minecraft.util.math.Vec3f;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.*;
@@ -35,7 +34,7 @@ private void renderHotbarPre(float tickDelta, MatrixStack matrixStack, CallbackI
 									+ Verticality.OFFHAND_WIDTH * Verticality.offset()
 					) / 2.0, 0
 			);
-			matrixStack.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(90));
+			matrixStack.multiply(Vec3f.POSITIVE_Z.getDegreesQuaternion(90));
 		}
 		else {
 			matrixStack.translate(0, Verticality.HOTBAR_HEIGHT * Verticality.hotbar(), 0);
@@ -236,7 +235,7 @@ class BarAdjustor {
 					value = "INVOKE", target = "Lnet/minecraft/client/gui/hud/InGameHud;drawTexture(Lnet/minecraft/client/util/math/MatrixStack;IIIIII)V"
 			)
 	)
-	private void renderMountJumpBarPre(JumpingMount mount, MatrixStack matrixStack, int x, CallbackInfo ci) {
+	private void renderMountJumpBarPre(MatrixStack matrixStack, int x, CallbackInfo ci) {
 		matrixStack.push();
 		matrixStack.translate(0, Verticality.HOTBAR_HEIGHT * Verticality.later(), 0);
 	}
@@ -248,7 +247,7 @@ class BarAdjustor {
 					shift = At.Shift.AFTER
 			)
 	)
-	private void renderMountJumpBarPost(JumpingMount mount, MatrixStack matrixStack, int x, CallbackInfo ci) {
+	private void renderMountJumpBarPost(MatrixStack matrixStack, int x, CallbackInfo ci) {
 		matrixStack.pop();
 	}
 

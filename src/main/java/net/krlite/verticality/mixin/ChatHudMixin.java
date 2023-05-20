@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(ChatHud.class)
 public class ChatHudMixin extends DrawableHelper {
 	@Inject(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/util/math/MatrixStack;push()V", shift = At.Shift.AFTER))
-	private void render(MatrixStack matrixStack, int currentTick, int mouseX, int mouseY, CallbackInfo ci) {
+	private void render(MatrixStack matrixStack, int tickDelta, CallbackInfo ci) {
 		double offset = Theory.lerp(
 				Verticality.chat(), Verticality.spectatorMenuHeight(),
 				Verticality.enabled() && Verticality.isSpectator()

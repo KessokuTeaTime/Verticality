@@ -5,7 +5,7 @@ import net.minecraft.client.gui.hud.SpectatorHud;
 import net.minecraft.client.gui.hud.spectator.SpectatorMenuCommand;
 import net.minecraft.client.gui.hud.spectator.SpectatorMenuState;
 import net.minecraft.client.util.math.MatrixStack;
-import net.minecraft.util.math.RotationAxis;
+import net.minecraft.util.math.Vec3f;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -40,7 +40,7 @@ public abstract class SpectatorHudMixin {
 					(Verticality.height() - Verticality.width()) / 2.0,
 					0
 			);
-			matrixStack.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(90));
+			matrixStack.multiply(Vec3f.POSITIVE_Z.getDegreesQuaternion(90));
 		}
 		else {
 			matrixStack.translate(0, Verticality.HOTBAR_HEIGHT * Verticality.hotbar() - antiAliasingOffset(), 0);
@@ -90,7 +90,7 @@ public abstract class SpectatorHudMixin {
 		else renderSpectatorCommand(matrixStack, slot, x, y, height, command);
 	}
 
-	@Inject(method = "renderSpectatorCommand", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/util/math/MatrixStack;translate(FFF)V", shift = At.Shift.AFTER))
+	@Inject(method = "renderSpectatorCommand", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/util/math/MatrixStack;translate(DDD)V", shift = At.Shift.AFTER))
 	private void renderCommandIcon(MatrixStack matrixStack, int slot, int x, float y, float height, SpectatorMenuCommand command, CallbackInfo ci) {
 		Verticality.translateIcon(matrixStack, y, true);
 

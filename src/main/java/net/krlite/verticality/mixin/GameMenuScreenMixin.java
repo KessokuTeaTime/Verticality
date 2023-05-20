@@ -6,9 +6,8 @@ import net.minecraft.client.gui.screen.GameMenuScreen;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.sound.PositionedSoundInstance;
 import net.minecraft.client.util.math.MatrixStack;
-import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
-import net.minecraft.util.math.RotationAxis;
+import net.minecraft.util.math.Vec3f;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -48,8 +47,8 @@ public class GameMenuScreenMixin extends Screen {
 			// 'Upside Down' widget
 			matrixStack.push();
 			matrixStack.translate(13 + 17 * (1 - Verticality.hotbar()), height / 2.0F, 500);
-			matrixStack.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(90));
-			matrixStack.multiply(RotationAxis.POSITIVE_Y.rotationDegrees((float) (180 * Verticality.swap())));
+			matrixStack.multiply(Vec3f.POSITIVE_Z.getDegreesQuaternion(90));
+			matrixStack.multiply(Vec3f.POSITIVE_Y.getDegreesQuaternion((float) (180 * Verticality.swap())));
 
 			textRenderer.draw(matrixStack, both, -textRenderer.getWidth(both) / 2.0F, -textRenderer.fontHeight / 2.0F * (float) (1 - Verticality.hotbar()), colorUpsideDown.getRGB());
 
