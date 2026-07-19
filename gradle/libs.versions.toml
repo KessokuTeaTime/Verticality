@@ -25,7 +25,6 @@ raised-fabric-file = "WAxfM46i"
 raised-neoforge-file = "ISXATWN5"
 compat-appleskin = "3.0.10"
 apple-skin-neoforge-artifact = "3.0.10+mc26.2"
-apple-skin-fabric-file = "uo5bAN1Y"
 
 id-modrinth = "6wqzLv3V"
 id-curseforge = "998422"
@@ -45,7 +44,6 @@ cloth-config-neoforge = { group = "me.shedaniel.cloth", name = "cloth-config-neo
 raised-fabric = { group = "modrinth.raised", name = "raised-fabric-26.2-5.1.2.jar", version.ref = "raised-fabric-file" }
 raised-neoforge = { group = "modrinth.raised", name = "raised-neoforge-26.2-5.1.2.jar", version.ref = "raised-neoforge-file" }
 apple-skin-neoforge = { group = "maven.modrinth", name = "appleskin", version.ref = "apple-skin-neoforge-artifact" }
-apple-skin-fabric = { group = "modrinth.appleskin", name = "appleskin-fabric-mc26.2-3.0.10.jar", version.ref = "apple-skin-fabric-file" }
 
 [plugins]
 architectury = { id = "architectury-plugin", version.ref = "architectury-plugin" }

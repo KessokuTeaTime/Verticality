@@ -304,8 +304,14 @@ public abstract class HudMixin {
 		float centerX = itemX + Verticality.ITEM_SIZE * 0.5F;
 		float centerY = itemY + Verticality.ITEM_SIZE * 0.5F;
 		float pathX = centerX;
+		if (offhand
+				&& Verticality.enabled()
+				&& !separateOffhand
+				&& player.getMainArm() == HumanoidArm.LEFT) {
+			pathX = graphics.guiWidth() - pathX;
+		}
 		if (Verticality.enabled() && !separateOffhand) {
-			pathX = lerp(centerX, graphics.guiWidth() - centerX, Verticality.swap());
+			pathX = lerp(pathX, graphics.guiWidth() - pathX, Verticality.swap());
 		}
 		Vector2f target = transform.transform(pathX, centerY);
 

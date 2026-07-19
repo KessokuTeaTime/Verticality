@@ -32,14 +32,6 @@ configurations.named(visualTestSourceSet.implementationConfigurationName) {
 
 repositories {
 	maven("https://maven.fabricmc.net/")
-	ivy("https://cdn.modrinth.com/data/EsAfCjCV/versions") {
-		patternLayout {
-			artifact("[revision]/[artifact]")
-		}
-		metadataSources {
-			artifact()
-		}
-	}
 }
 
 configurations.named("compileClasspath") {
@@ -68,7 +60,6 @@ dependencies {
 	add("implementation", libs.fabric.loader)
 	add("implementation", libs.fabric.api)
 	add("implementation", libs.cloth.config.fabric)
-	add("compileOnly", libs.apple.skin.fabric)
 	add("compileOnly", libs.raised.fabric)
 	common(project(path = ":common")) {
 		isTransitive = false

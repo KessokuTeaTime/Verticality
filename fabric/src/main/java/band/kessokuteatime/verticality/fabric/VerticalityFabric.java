@@ -16,8 +16,5 @@ public final class VerticalityFabric implements ClientModInitializer {
 		Verticality.init();
 		Registry.register(BuiltInRegistries.SOUND_EVENT, Verticality.GATE_LATCH_ID, Verticality.GATE_LATCH);
 		Registry.register(BuiltInRegistries.SOUND_EVENT, Verticality.LIGHT_SWITCH_ID, Verticality.LIGHT_SWITCH);
-		if (FabricLoader.getInstance().isModLoaded("appleskin")) {
-			AppleSkinFabricIntegration.install();
-		}
 	}
 }

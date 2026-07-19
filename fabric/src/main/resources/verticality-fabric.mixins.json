@@ -3,9 +3,7 @@
   "minVersion": "0.8",
   "package": "band.kessokuteatime.verticality.fabric.mixin",
   "compatibilityLevel": "JAVA_25",
-  "client": [
-    "AppleSkinHudOverlayMixin"
-  ],
+  "client": [],
   "injectors": {
     "defaultRequire": 1
   }
