@@ -13,10 +13,9 @@ public final class VerticalityApi {
 	}
 
 	public static ExitVector hudExitVector(float distance) {
-		float transition = Verticality.transition();
 		return isVertical()
-				? new ExitVector(-distance * transition, 0.0F)
-				: new ExitVector(0.0F, distance * transition);
+				? new ExitVector(-distance, 0.0F)
+				: new ExitVector(0.0F, distance);
 	}
 
 	public record ExitVector(float x, float y) {
