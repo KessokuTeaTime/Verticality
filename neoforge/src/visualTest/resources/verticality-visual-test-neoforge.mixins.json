@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "band.kessokuteatime.verticality.test.neoforge.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "McRuntimeTestMixin",
+    "MinecraftVisualTestMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

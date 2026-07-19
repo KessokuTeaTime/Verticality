@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "verticality_visual_test",
+  "version": "1.0.0",
+  "name": "Verticality Visual Test",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": [
+      "band.kessokuteatime.verticality.test.VerticalityVisualTest"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "fabric-client-gametest-api-v1": "*",
+    "minecraft": "26.2",
+    "java": ">=25",
+    "verticality": ">=4.2.0"
+  }
+}

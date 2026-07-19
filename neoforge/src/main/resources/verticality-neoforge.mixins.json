@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "band.kessokuteatime.verticality.neoforge.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "AppleSkinHudOverlayMixin",
+    "HudMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

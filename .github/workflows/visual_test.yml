@@ -1,0 +1,17 @@
+name: Visual Test
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  visual-test:
+    uses: KessokuTeaTime/.github/.github/workflows/visual-test.yml@main
+    with:
+      minecraft-version: "26.2"
+      java-version: "25"
+      fabric-client-gametest: true
+      neoforge-jvm-args: "-Dverticality.visualTest=true"

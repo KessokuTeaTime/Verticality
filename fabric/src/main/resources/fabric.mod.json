@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "verticality",
+  "version": "${version}",
+  "name": "${displayName}",
+  "description": "Verticalizes Minecraft's hotbar.",
+  "authors": [
+    "Kessoku Tea Time",
+    "KrLite"
+  ],
+  "contact": {
+    "homepage": "https://modrinth.com/mod/verticality",
+    "sources": "https://github.com/KessokuTeaTime/Verticality",
+    "issues": "https://github.com/KessokuTeaTime/Verticality/issues"
+  },
+  "license": "GPL-3.0-only",
+  "icon": "assets/verticality/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "band.kessokuteatime.verticality.fabric.VerticalityFabric"
+    ]
+  },
+  "mixins": [
+    "verticality.mixins.json",
+    "verticality-fabric.mixins.json"
+  ],
+  "accessWidener": "verticality.accesswidener",
+  "depends": {
+    "fabricloader": ">=${fabricLoaderVersion}",
+    "fabric-api": ">=${fabricApiVersion}",
+    "minecraft": "${fabricMinecraftVersionRange}",
+    "java": ">=${javaVersion}",
+    "cloth-config": ">=${clothConfigVersion}"
+  },
+  "suggests": {
+    "raised": ">=${raisedVersion}",
+    "appleskin": ">=${appleSkinVersion}",
+    "immediatelyfast": "*"
+  }
+}

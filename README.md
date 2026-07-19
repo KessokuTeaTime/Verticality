@@ -8,6 +8,13 @@
 
 To toggle the feature, just press <kbd>Escape</kbd> to access the game menu, then you'shall see arrows on the hotbar area. Click them to see what happens!
 
+## Installation
+
+**Verticality 4.2.0** supports **Fabric** and **NeoForge** on Minecraft `26.2`.
+
+- **Fabric** requires [Fabric API](https://modrinth.com/mod/fabric-api) and [Cloth Config API](https://modrinth.com/mod/cloth-config).
+- **NeoForge** requires [Cloth Config API](https://modrinth.com/mod/cloth-config).
+
 ## Hotbar Styles
 
 **Verticality** provides the following hotbar styles:
@@ -56,6 +63,10 @@ To toggle the feature, just press <kbd>Escape</kbd> to access the game menu, the
 - **[AppleSkin](https://modrinth.com/mod/appleskin)**
 
 Feel free to [open a new issue](https://github.com/KessokuTeaTime/Verticality/issues/new/choose) if you find an incompatibility.
+
+## Visual Validation
+
+The `Visual Test` workflow launches both loaders under Xvfb, keeps Minecraft off the developer's desktop, and uploads captured frames as workflow artifacts. Fabric uses its client game-test API, while a test-only NeoForge driver uses Minecraft's framebuffer screenshot API. Both record the default HUD, pause-menu controls, and the flipped alternative-layout control.
 
 ## User Interface
 

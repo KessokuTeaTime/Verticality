@@ -1,0 +1,36 @@
+modLoader = "javafml"
+loaderVersion = "[3,)"
+license = "GPL-3.0-only"
+
+[[mods]]
+modId = "verticality_visual_test"
+version = "1.0.0"
+displayName = "Verticality Visual Test"
+description = "Captures deterministic Verticality screenshots during CI."
+
+[features.verticality_visual_test]
+javaVersion = "[25,)"
+
+[[dependencies.verticality_visual_test]]
+modId = "neoforge"
+type = "required"
+versionRange = "[26.2.0.25-beta,)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.verticality_visual_test]]
+modId = "minecraft"
+type = "required"
+versionRange = "[26.2,26.3)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.verticality_visual_test]]
+modId = "verticality"
+type = "required"
+versionRange = "[4.2.0,)"
+ordering = "AFTER"
+side = "CLIENT"
+
+[[mixins]]
+config = "verticality-visual-test-neoforge.mixins.json"
