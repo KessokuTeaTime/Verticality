@@ -11,7 +11,7 @@ jobs:
   visual-test:
     uses: KessokuTeaTime/.github/.github/workflows/visual-test.yml@main
     with:
-      minecraft-version: "26.2"
+      minecraft-version: "26.1.2"
       java-version: "25"
       fabric-client-gametest: true
       neoforge-jvm-args: "-Dverticality.visualTest=true"

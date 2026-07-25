@@ -10,7 +10,7 @@ To toggle the feature, just press <kbd>Escape</kbd> to access the game menu, the
 
 ## Installation
 
-**Verticality 4.2.0** supports **Fabric** and **NeoForge** on Minecraft `26.2`.
+**Verticality 4.2.0** supports **Fabric** and **NeoForge** on Minecraft `26.1` through `26.1.2`.
 
 - **Fabric** requires [Fabric API](https://modrinth.com/mod/fabric-api) and [Cloth Config API](https://modrinth.com/mod/cloth-config).
 - **NeoForge** requires [Cloth Config API](https://modrinth.com/mod/cloth-config).

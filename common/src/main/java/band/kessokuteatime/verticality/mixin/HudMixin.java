@@ -11,10 +11,10 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.Hud;
-import net.minecraft.client.gui.contextualbar.ContextualBar;
-import net.minecraft.client.gui.contextualbar.ExperienceBar;
-import net.minecraft.client.gui.contextualbar.JumpableVehicleBar;
+import net.minecraft.client.gui.Gui;
+import net.minecraft.client.gui.contextualbar.ContextualBarRenderer;
+import net.minecraft.client.gui.contextualbar.ExperienceBarRenderer;
+import net.minecraft.client.gui.contextualbar.JumpableVehicleBarRenderer;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -37,7 +37,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
-@Mixin(Hud.class)
+@Mixin(Gui.class)
 public abstract class HudMixin {
 	@Unique
 	private static final Identifier ARMOR_FULL =
@@ -353,11 +353,11 @@ public abstract class HudMixin {
 			},
 			at = @At(
 					value = "INVOKE",
-					target = "Lnet/minecraft/client/gui/contextualbar/ContextualBar;extractBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"
+					target = "Lnet/minecraft/client/gui/contextualbar/ContextualBarRenderer;extractBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"
 			)
 	)
 	private void verticality$extractContextualBarBackground(
-			ContextualBar bar,
+			ContextualBarRenderer bar,
 			GuiGraphicsExtractor graphics,
 			DeltaTracker deltaTracker,
 			Operation<Void> original
@@ -367,12 +367,12 @@ public abstract class HudMixin {
 				() -> original.call(bar, graphics, deltaTracker)
 		);
 		if (Verticality.enabled() && Verticality.alternativeLayoutPartiallyEnabled()) {
-			if (bar instanceof ExperienceBar) {
+			if (bar instanceof ExperienceBarRenderer) {
 				this.verticality$withHotbarTransform(
 						graphics,
 						() -> this.verticality$drawUniqueExperienceBar(graphics)
 				);
-			} else if (bar instanceof JumpableVehicleBar) {
+			} else if (bar instanceof JumpableVehicleBarRenderer) {
 				this.verticality$withHotbarTransform(
 						graphics,
 						() -> this.verticality$drawUniqueJumpBar(graphics)
@@ -393,11 +393,11 @@ public abstract class HudMixin {
 			},
 			at = @At(
 					value = "INVOKE",
-					target = "Lnet/minecraft/client/gui/contextualbar/ContextualBar;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"
+					target = "Lnet/minecraft/client/gui/contextualbar/ContextualBarRenderer;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"
 			)
 	)
 	private void verticality$extractContextualBarContents(
-			ContextualBar bar,
+			ContextualBarRenderer bar,
 			GuiGraphicsExtractor graphics,
 			DeltaTracker deltaTracker,
 			Operation<Void> original
@@ -408,8 +408,8 @@ public abstract class HudMixin {
 		);
 		if (Verticality.enabled()
 				&& Verticality.alternativeLayoutPartiallyEnabled()
-				&& !(bar instanceof ExperienceBar)
-				&& !(bar instanceof JumpableVehicleBar)) {
+				&& !(bar instanceof ExperienceBarRenderer)
+				&& !(bar instanceof JumpableVehicleBarRenderer)) {
 			this.verticality$withHotbarTransform(
 					graphics,
 					() -> original.call(bar, graphics, deltaTracker)
@@ -424,7 +424,7 @@ public abstract class HudMixin {
 			},
 			at = @At(
 					value = "INVOKE",
-					target = "Lnet/minecraft/client/gui/contextualbar/ContextualBar;extractExperienceLevel(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;I)V"
+					target = "Lnet/minecraft/client/gui/contextualbar/ContextualBarRenderer;extractExperienceLevel(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;I)V"
 			)
 	)
 	private void verticality$extractExperienceLevel(
@@ -851,10 +851,10 @@ public abstract class HudMixin {
 			boolean blinking = this.healthBlinkTime > this.tickCount
 					&& (this.healthBlinkTime - this.tickCount) / 3L % 2L == 1L;
 			boolean hardcore = player.level().getLevelData().isHardcore();
-			Hud.HeartType heartType = Hud.HeartType.forPlayer(player);
+			Gui.HeartType heartType = Gui.HeartType.forPlayer(player);
 			this.verticality$drawIcon(
 					graphics,
-					Hud.HeartType.CONTAINER.getSprite(hardcore, false, blinking),
+					Gui.HeartType.CONTAINER.getSprite(hardcore, false, blinking),
 					healthPosition.x,
 					healthPosition.y - 1
 			);

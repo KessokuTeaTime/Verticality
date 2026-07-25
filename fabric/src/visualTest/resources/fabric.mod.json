@@ -12,7 +12,7 @@
   "depends": {
     "fabricloader": ">=0.19.3",
     "fabric-client-gametest-api-v1": "*",
-    "minecraft": "26.2",
+    "minecraft": "26.1.2",
     "java": ">=25",
     "verticality": ">=4.2.0"
   }
