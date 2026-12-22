@@ -61,7 +61,7 @@ Feel free to [open a new issue](https://github.com/KessokuTeaTime/Verticality/is
 
 This video demonstrates how you can play around with **Verticality:**
 
-https://github.com/KessokuTeaTime/Verticality/assets/68179735/097af445-4613-49a4-a2fc-ca3b9c4ca0b4
+[Watch the demo](https://github.com/KessokuTeaTime/artwork/blob/main/videos/Verticality/v3/demonstration.mp4)
 
 ## License
 
