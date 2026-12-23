@@ -52,7 +52,7 @@ public abstract class MinecraftVisualTestMixin {
 			);
 			case 1 -> {
 				if (this.verticality$screenshotSaved) {
-					minecraft.gui.setScreen(new PauseScreen(true));
+					minecraft.setScreen(new PauseScreen(true));
 					this.verticality$advance();
 				}
 			}
@@ -97,7 +97,7 @@ public abstract class MinecraftVisualTestMixin {
 		Screenshot.grab(
 				minecraft.gameDirectory,
 				name,
-				minecraft.gameRenderer.mainRenderTarget(),
+				minecraft.getMainRenderTarget(),
 				1,
 				message -> {
 					if (screenshot.isFile()) {
