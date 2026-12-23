@@ -14,14 +14,14 @@ javaVersion = "[25,)"
 [[dependencies.verticality_visual_test]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.2.0.25-beta,)"
+versionRange = "[26.3.0.76,)"
 ordering = "NONE"
 side = "CLIENT"
 
 [[dependencies.verticality_visual_test]]
 modId = "minecraft"
 type = "required"
-versionRange = "[26.2,26.3)"
+versionRange = "[26.3,26.4)"
 ordering = "NONE"
 side = "CLIENT"
 
