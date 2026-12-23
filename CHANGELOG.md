@@ -2,9 +2,9 @@
 
 ### Updates
 
-- **Supported** Minecraft `26.2` on **Fabric** and **NeoForge** through Architectury.
+- **Supported** Minecraft `26.3` on **Fabric** and **NeoForge** through Architectury.
 - **Preserved** the original two-stage orientation transition, tailored element paths, alternative layout, upside-down mode, spectator mode, and pause-menu controls.
-- **Updated** compatibility for **Raised 5.1.2** and **AppleSkin 3.0.10**.
+- **Updated** compatibility for **Raised 6.0.3** and **AppleSkin 3.0.10**.
 
 ## 4.1.3
 

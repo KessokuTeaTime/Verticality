@@ -1,0 +1,121 @@
+name: Minecraft Visual Test
+
+on:
+  workflow_call:
+    inputs:
+      minecraft-version:
+        description: Minecraft version to launch
+        required: true
+        type: string
+      java-version:
+        description: Java version used to run Gradle and Minecraft
+        required: false
+        type: string
+        default: "21"
+      loaders:
+        description: JSON array containing fabric, neoforge, or both
+        required: false
+        type: string
+        default: '["fabric", "neoforge"]'
+      stage-task:
+        description: Loader subproject task that stages jars for the test client
+        required: false
+        type: string
+        default: stageVisualTest
+      fabric-client-gametest:
+        description: Run the staged Fabric client game test instead of the runtime smoke mod
+        required: false
+        type: boolean
+        default: false
+      neoforge-jvm-args:
+        description: Extra JVM arguments used to activate a staged NeoForge visual-test driver
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  visual-test:
+    name: ${{ matrix.loader }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        loader: ${{ fromJSON(inputs.loaders) }}
+
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up JDK
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ inputs.java-version }}
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-provider: basic
+      - name: Stage test client mods
+        run: |
+          chmod +x gradlew
+          ./gradlew ":${{ matrix.loader }}:${{ inputs.stage-task }}" --stacktrace
+          mkdir -p run/mods
+          cp build/visual-test/${{ matrix.loader }}/mods/*.jar run/mods/
+          curl -fsSL --retry 3 https://nightly.link/KessokuTeaTime/Faded-Widgets/actions/runs/51290355591/Artifacts.zip -o /tmp/Faded-Widgets.zip
+          if [ "${{ matrix.loader }}" = "fabric" ]; then
+            unzip -j /tmp/Faded-Widgets.zip fadedwidgets-2.3.0-fabric.26.3.jar -d run/mods
+            echo "1ff4868607597ebd2f7044fede279e891470019acef63ffcab28d8e5361d07f6  run/mods/fadedwidgets-2.3.0-fabric.26.3.jar" | sha256sum -c -
+          fi
+          if [ "${{ matrix.loader }}" = "neoforge" ]; then
+            unzip -j /tmp/Faded-Widgets.zip fadedwidgets-2.3.0-neoforge.26.3.jar -d run/mods
+            echo "2658ee7c7fa2b5adfda2c2c0e7cc8057c7b29cb261828ddd06dd7c0de568c52f  run/mods/fadedwidgets-2.3.0-neoforge.26.3.jar" | sha256sum -c -
+          fi
+          curl -fsSL --retry 3 https://nightly.link/KessokuTeaTime/Tap-Tab/actions/runs/51253249920/Artifacts.zip -o /tmp/Tap-Tab.zip
+          if [ "${{ matrix.loader }}" = "fabric" ]; then
+            unzip -j /tmp/Tap-Tab.zip taptab-3.3.1-fabric.26.3.jar -d run/mods
+            echo "b5a8f7dcfb4275d3ecc6d3d3706fda70d174fbf5e9f788f42fb4ed03a15cf64a  run/mods/taptab-3.3.1-fabric.26.3.jar" | sha256sum -c -
+          fi
+          if [ "${{ matrix.loader }}" = "neoforge" ]; then
+            unzip -j /tmp/Tap-Tab.zip taptab-3.3.1-neoforge.26.3.jar -d run/mods
+            echo "af0b923a759d10c572dbd2c730fec9a4113727fb1576ede15323f15700846175  run/mods/taptab-3.3.1-neoforge.26.3.jar" | sha256sum -c -
+          fi
+      - name: Configure test JVM
+        env:
+          FABRIC_CLIENT_GAMETEST: ${{ inputs.fabric-client-gametest }}
+          EXTRA_NEOFORGE_ARGS: ${{ inputs.neoforge-jvm-args }}
+        run: |
+          mkdir -p HeadlessMC
+          if [ "${{ matrix.loader }}" = "fabric" ] && [ "$FABRIC_CLIENT_GAMETEST" = "true" ]; then
+            jvm_args="-Djava.awt.headless=true -Dfabric.client.gametest -Dfabric.client.gametest.disableNetworkSynchronizer=true"
+          else
+            jvm_args="-Djava.awt.headless=true $EXTRA_NEOFORGE_ARGS"
+          fi
+          printf 'hmc.jvmargs=%s\n' "$jvm_args" >> HeadlessMC/config.properties
+          echo 'preferredGraphicsBackend:"opengl"' >> run/options.txt
+      - run: sudo apt-get update -qq && sudo apt-get install -y libegl1 libegl-mesa0 libgl1-mesa-dri
+      - name: Run Minecraft client
+        env:
+          SDL_VIDEO_FORCE_EGL: '1'
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        uses: headlesshq/mc-runtime-test@645691de43520240e1d1e45b4b9a4d9cd9c294a4
+        with:
+          mc: ${{ inputs.minecraft-version }}
+          modloader: ${{ matrix.loader }}
+          regex: ${{ matrix.loader == 'fabric' && '.*fabric.*' || '.*neoforge.*' }}
+          java: ${{ inputs.java-version }}
+          mc-runtime-test: ${{ matrix.loader == 'fabric' && inputs.fabric-client-gametest && 'none' || matrix.loader }}
+          dummy-assets: false
+          xvfb: true
+          headlessmc-command: --retries 3
+      - name: Upload visual test artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-test-${{ matrix.loader }}
+          if-no-files-found: warn
+          path: |
+            run/screenshots
+            run/logs
+            run/crash-reports
