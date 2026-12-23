@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   visual-test:
-    uses: KessokuTeaTime/.github/.github/workflows/visual-test.yml@main
+    uses: ./.github/workflows/visual-test.yml
     with:
       minecraft-version: "26.3"
       java-version: "25"

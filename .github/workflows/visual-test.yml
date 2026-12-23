@@ -1,0 +1,103 @@
+name: Minecraft Visual Test
+
+on:
+  workflow_call:
+    inputs:
+      minecraft-version:
+        description: Minecraft version to launch
+        required: true
+        type: string
+      java-version:
+        description: Java version used to run Gradle and Minecraft
+        required: false
+        type: string
+        default: "21"
+      loaders:
+        description: JSON array containing fabric, neoforge, or both
+        required: false
+        type: string
+        default: '["fabric", "neoforge"]'
+      stage-task:
+        description: Loader subproject task that stages jars for the test client
+        required: false
+        type: string
+        default: stageVisualTest
+      fabric-client-gametest:
+        description: Run the staged Fabric client game test instead of the runtime smoke mod
+        required: false
+        type: boolean
+        default: false
+      neoforge-jvm-args:
+        description: Extra JVM arguments used to activate a staged NeoForge visual-test driver
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  visual-test:
+    name: ${{ matrix.loader }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        loader: ${{ fromJSON(inputs.loaders) }}
+
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up JDK
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ inputs.java-version }}
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-provider: basic
+      - name: Stage test client mods
+        run: |
+          chmod +x gradlew
+          ./gradlew ":${{ matrix.loader }}:${{ inputs.stage-task }}" --stacktrace
+          mkdir -p run/mods
+          cp build/visual-test/${{ matrix.loader }}/mods/*.jar run/mods/
+      - name: Configure test JVM
+        env:
+          FABRIC_CLIENT_GAMETEST: ${{ inputs.fabric-client-gametest }}
+          EXTRA_NEOFORGE_ARGS: ${{ inputs.neoforge-jvm-args }}
+        run: |
+          mkdir -p HeadlessMC
+          if [ "${{ matrix.loader }}" = "fabric" ] && [ "$FABRIC_CLIENT_GAMETEST" = "true" ]; then
+            jvm_args="-Djava.awt.headless=true -Dfabric.client.gametest -Dfabric.client.gametest.disableNetworkSynchronizer=true"
+          else
+            jvm_args="-Djava.awt.headless=true $EXTRA_NEOFORGE_ARGS"
+          fi
+          printf 'hmc.jvmargs=%s\n' "$jvm_args" >> HeadlessMC/config.properties
+          echo 'preferredGraphicsBackend:"opengl"' >> run/options.txt
+      - run: sudo apt-get update -qq && sudo apt-get install -y libegl1 libegl-mesa0 libgl1-mesa-dri
+      - name: Run Minecraft client
+        env:
+          SDL_VIDEO_FORCE_EGL: '1'
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        uses: headlesshq/mc-runtime-test@645691de43520240e1d1e45b4b9a4d9cd9c294a4
+        with:
+          mc: ${{ inputs.minecraft-version }}
+          modloader: ${{ matrix.loader }}
+          regex: ${{ matrix.loader == 'fabric' && '.*fabric.*' || '.*neoforge.*' }}
+          java: ${{ inputs.java-version }}
+          mc-runtime-test: ${{ matrix.loader == 'fabric' && inputs.fabric-client-gametest && 'none' || matrix.loader }}
+          dummy-assets: false
+          xvfb: true
+          headlessmc-command: --retries 3
+      - name: Upload visual test artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-test-${{ matrix.loader }}
+          if-no-files-found: warn
+          path: |
+            run/screenshots
+            run/logs
+            run/crash-reports
