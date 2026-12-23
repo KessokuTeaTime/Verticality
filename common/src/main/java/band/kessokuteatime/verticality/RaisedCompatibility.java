@@ -1,9 +1,7 @@
 package band.kessokuteatime.verticality;
 
-import dev.yurisuika.raised.util.Configure;
 import dev.yurisuika.raised.util.Translate;
 
-import java.util.function.Function;
 import java.util.function.ToIntFunction;
 
 public final class RaisedCompatibility {
@@ -12,7 +10,6 @@ public final class RaisedCompatibility {
 
 	private static ToIntFunction<String> getX = ignored -> 0;
 	private static ToIntFunction<String> getY = ignored -> 0;
-	private static Function<String, String> getSync = Function.identity();
 	private static boolean installed;
 
 	private RaisedCompatibility() {
@@ -24,7 +21,6 @@ public final class RaisedCompatibility {
 		}
 		getX = Translate::getX;
 		getY = Translate::getY;
-		getSync = Configure::getSync;
 		installed = true;
 	}
 
@@ -45,6 +41,7 @@ public final class RaisedCompatibility {
 	}
 
 	public static boolean chatSyncedWithHotbar() {
-		return installed && HOTBAR.equals(getSync.apply(CHAT));
+		return installed && Translate.findGroupsWithLayer(CHAT).stream()
+				.anyMatch(Translate.findGroupsWithLayer(HOTBAR)::contains);
 	}
 }

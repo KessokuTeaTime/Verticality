@@ -3,8 +3,8 @@ maven-group = "band.kessokuteatime"
 archives-name = "verticality"
 mod = "4.2.0"
 
-minecraft = "26.2"
-supported-minecraft = "26.2"
+minecraft = "26.3"
+supported-minecraft = "26.3"
 java = "25"
 
 architectury-plugin = "3.5.169"
@@ -13,19 +13,19 @@ shadow = "9.6.0"
 modpublisher = "2.2.1"
 
 fabric-loader = "0.19.3"
-fabric-api = "0.155.2+26.2"
-fabric-minecraft-range = "~26.2"
-javafml = "3"
-neoforge = "26.2.0.32-beta"
-neoforge-range = "[26.2.0.32-beta,)"
-neoforge-minecraft-range = "[26.2,26.3)"
+fabric-api = "0.170.0+26.3"
+fabric-minecraft-range = "~26.3"
+javafml = "4"
+neoforge = "26.3.0.119"
+neoforge-range = "[26.3.0.119,)"
+neoforge-minecraft-range = "[26.3,26.4)"
 
-cloth-config = "26.2.155"
-compat-raised = "5.1.2"
-raised-fabric-file = "WAxfM46i"
-raised-neoforge-file = "ISXATWN5"
+cloth-config = "26.3.172"
+compat-raised = "6.0.3"
+raised-fabric-file = "xTKUjV2Z"
+raised-neoforge-file = "4BcDty4Y"
 compat-appleskin = "3.0.10"
-apple-skin-neoforge-artifact = "3.0.10+mc26.2"
+apple-skin-neoforge-artifact = "3.0.10+mc26.3"
 
 id-modrinth = "6wqzLv3V"
 id-curseforge = "998422"
@@ -42,8 +42,8 @@ cloth-config = { group = "me.shedaniel.cloth", name = "cloth-config", version.re
 cloth-config-fabric = { group = "me.shedaniel.cloth", name = "cloth-config-fabric", version.ref = "cloth-config" }
 cloth-config-neoforge = { group = "me.shedaniel.cloth", name = "cloth-config-neoforge", version.ref = "cloth-config" }
 
-raised-fabric = { group = "modrinth.raised", name = "raised-fabric-26.2-5.1.2.jar", version.ref = "raised-fabric-file" }
-raised-neoforge = { group = "modrinth.raised", name = "raised-neoforge-26.2-5.1.2.jar", version.ref = "raised-neoforge-file" }
+raised-fabric = { group = "modrinth.raised", name = "raised-fabric-26.3-6.0.3.jar", version.ref = "raised-fabric-file" }
+raised-neoforge = { group = "modrinth.raised", name = "raised-neoforge-26.3-6.0.3.jar", version.ref = "raised-neoforge-file" }
 apple-skin-neoforge = { group = "maven.modrinth", name = "appleskin", version.ref = "apple-skin-neoforge-artifact" }
 
 [plugins]
