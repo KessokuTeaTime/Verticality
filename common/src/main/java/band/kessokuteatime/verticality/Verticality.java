@@ -27,7 +27,6 @@ public final class Verticality {
 	public static final int INFO_ICON_SIZE = 9;
 	public static final int OFFHAND_WIDTH = 29;
 	public static final int TOOLTIP_OFFSET = 7;
-	public static final float UI_SCALE = 1.25F;
 
 	public static final Identifier GATE_LATCH_ID = id("gate_latch");
 	public static final Identifier LIGHT_SWITCH_ID = id("light_switch");
@@ -45,7 +44,7 @@ public final class Verticality {
 	private static final SmoothValue LATER = new SmoothValue(0.013);
 	private static final SmoothValue EARLIER = new SmoothValue(0.013);
 
-	private static OrientationPhase orientationPhase = OrientationPhase.ENTERING;
+	private static OrientationPhase orientationPhase = OrientationPhase.IDLE;
 	private static boolean displayedVertical;
 	private static boolean targetVertical;
 	private static boolean displayedAlternative;
@@ -61,8 +60,6 @@ public final class Verticality {
 		displayedAlternative = config.alternativeLayoutEnabled;
 		targetAlternative = displayedAlternative;
 		reversed = config.upsideDownEnabled;
-		ORIENTATION.play();
-		ALTERNATIVE.play();
 		lastUpdateNanos = Util.getNanos();
 	}
 
