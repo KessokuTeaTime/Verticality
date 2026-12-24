@@ -28,7 +28,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PlayerRideableJumping;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import org.joml.Vector2f;
 import org.joml.Vector2i;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Final;
@@ -38,7 +37,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(Gui.class)
-public abstract class HudMixin {
+public abstract class HudMixin implements HotbarTransform.Source {
 	@Unique
 	private static final Identifier ARMOR_FULL =
 			Identifier.withDefaultNamespace("hud/armor_full");
@@ -141,6 +140,11 @@ public abstract class HudMixin {
 
 	@Unique
 	private @Nullable HotbarTransform verticality$activeHotbarTransform;
+
+	@Override
+	public @Nullable HotbarTransform verticality$activeTransform() {
+		return this.verticality$activeHotbarTransform;
+	}
 
 	@WrapMethod(method = "extractItemHotbar")
 	private void verticality$trackHotbarTransform(
@@ -287,38 +291,10 @@ public abstract class HudMixin {
 			return;
 		}
 
-		boolean offhand = seed > 9;
-		int itemX = x;
-		int itemY = y;
-		boolean separateOffhand = offhand && Verticality.alternativeLayoutPartiallyEnabled();
-		if (separateOffhand) {
-			boolean vertical = Verticality.enabled();
-			itemX = (graphics.guiWidth() + Verticality.HOTBAR_WIDTH * (vertical ? 1 : -1)) / 2
-					- Verticality.HOTBAR_ITEM_GAP * (vertical ? 1 : -1)
-					- Verticality.ITEM_SIZE * (vertical ? 1 : 0);
-			itemY -= Verticality.HOTBAR_FULL_HEIGHT
-					+ Verticality.GAP
-					+ Verticality.CONTEXTUAL_BAR_HEIGHT;
-		}
-
-		float centerX = itemX + Verticality.ITEM_SIZE * 0.5F;
-		float centerY = itemY + Verticality.ITEM_SIZE * 0.5F;
-		float pathX = centerX;
-		if (offhand
-				&& Verticality.enabled()
-				&& !separateOffhand
-				&& player.getMainArm() == HumanoidArm.LEFT) {
-			pathX = graphics.guiWidth() - pathX;
-		}
-		if (Verticality.enabled() && !separateOffhand) {
-			pathX = lerp(pathX, graphics.guiWidth() - pathX, Verticality.swap());
-		}
-		Vector2f target = transform.transform(pathX, centerY);
-
 		graphics.pose().pushMatrix();
-		graphics.pose().translate(target.x - centerX, target.y - centerY);
 		try {
-			original.call(graphics, itemX, itemY, deltaTracker, player, stack, seed);
+			transform.placeSlot(graphics, x, y, seed > 9, player);
+			original.call(graphics, x, y, deltaTracker, player, stack, seed);
 		} finally {
 			graphics.pose().popMatrix();
 		}
