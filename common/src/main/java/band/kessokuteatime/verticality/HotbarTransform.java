@@ -1,13 +1,58 @@
 package band.kessokuteatime.verticality;
 
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.entity.player.Player;
 import org.joml.Matrix3x2fStack;
 import org.joml.Vector2f;
+import org.jspecify.annotations.Nullable;
 
 public record HotbarTransform(
 		float x,
 		float y,
 		float angle
 ) {
+	public interface Source {
+		@Nullable HotbarTransform verticality$activeTransform();
+	}
+
+	public static @Nullable HotbarTransform active() {
+		return ((Source) (Object) Minecraft.getInstance().gui.hud).verticality$activeTransform();
+	}
+
+	public void placeSlot(GuiGraphicsExtractor graphics, int x, int y, boolean offhand, Player player) {
+		int itemX = x;
+		int itemY = y;
+		boolean separateOffhand = offhand && Verticality.alternativeLayoutPartiallyEnabled();
+		if (separateOffhand) {
+			boolean vertical = Verticality.enabled();
+			itemX = (graphics.guiWidth() + Verticality.HOTBAR_WIDTH * (vertical ? 1 : -1)) / 2
+					- Verticality.HOTBAR_ITEM_GAP * (vertical ? 1 : -1)
+					- Verticality.ITEM_SIZE * (vertical ? 1 : 0);
+			itemY -= Verticality.HOTBAR_FULL_HEIGHT
+					+ Verticality.GAP
+					+ Verticality.CONTEXTUAL_BAR_HEIGHT;
+		}
+
+		float centerX = itemX + Verticality.ITEM_SIZE * 0.5F;
+		float centerY = itemY + Verticality.ITEM_SIZE * 0.5F;
+		float pathX = centerX;
+		if (offhand
+				&& Verticality.enabled()
+				&& !separateOffhand
+				&& player.getMainArm() == HumanoidArm.LEFT) {
+			pathX = graphics.guiWidth() - pathX;
+		}
+		if (Verticality.enabled() && !separateOffhand) {
+			pathX += (graphics.guiWidth() - 2.0F * pathX) * Verticality.swap();
+		}
+		Vector2f target = transform(pathX, centerY);
+
+		graphics.pose().translate(target.x - x - Verticality.ITEM_SIZE * 0.5F,
+				target.y - y - Verticality.ITEM_SIZE * 0.5F);
+	}
+
 	public static HotbarTransform hud(
 			int width,
 			int height,
