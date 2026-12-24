@@ -8,6 +8,7 @@
   "client": [
     "ChatComponentMixin",
     "GuiGraphicsExtractorMixin",
+    "HotbarKeysMixin",
     "HudMixin",
     "PauseScreenMixin",
     "SpectatorGuiMixin"

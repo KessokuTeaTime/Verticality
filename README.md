@@ -10,7 +10,7 @@ To toggle the feature, just press <kbd>Escape</kbd> to access the game menu, the
 
 ## Installation
 
-**Verticality 4.2.0** supports **Fabric** and **NeoForge** on Minecraft `26.3`.
+**Verticality 4.2.1** supports **Fabric** and **NeoForge** on Minecraft `26.3`.
 
 - **Fabric** requires [Fabric API](https://modrinth.com/mod/fabric-api) and [Cloth Config API](https://modrinth.com/mod/cloth-config).
 - **NeoForge** requires [Cloth Config API](https://modrinth.com/mod/cloth-config).
@@ -61,6 +61,8 @@ To toggle the feature, just press <kbd>Escape</kbd> to access the game menu, the
 
 - **[Raised](https://modrinth.com/mod/raised)**
 - **[AppleSkin](https://modrinth.com/mod/appleskin)**
+- **[Axiom](https://modrinth.com/mod/axiom)** (Fabric builder tool slot)
+- **[Hotbar Keybinds](https://modrinth.com/mod/hotbar-keybinds)**
 
 Feel free to [open a new issue](https://github.com/KessokuTeaTime/Verticality/issues/new/choose) if you find an incompatibility.
 
