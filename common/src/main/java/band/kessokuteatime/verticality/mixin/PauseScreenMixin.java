@@ -154,6 +154,12 @@ public abstract class PauseScreenMixin extends net.minecraft.client.gui.screens.
 		Vector2f center = Verticality.enabled()
 				? this.verticality$verticalAlternativeControl(height)
 				: this.verticality$horizontalAlternativeControl(height);
+		float travel = (1.0F - Verticality.alternativeProgress()) * 0.5F;
+		if (Verticality.enabled()) {
+			center.y -= (height - Verticality.HOTBAR_WIDTH) * travel;
+		} else {
+			center.x += (width - Verticality.HOTBAR_WIDTH) * travel;
+		}
 		return new Control(center);
 	}
 
